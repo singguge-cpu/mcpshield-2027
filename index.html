@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCPShield Studio 2027 — AI Agent &amp; MCP Security Auditor, Hardened .claude/settings.json Builder &amp; 4-IDE Sync</title>
+  <meta name="description" content="100% browser-local security scanner for .mcp.json, .cursor/mcp.json, .vscode/mcp.json &amp; .claude/settings.json. Catch plaintext secrets, unpinned npx supply-chain traps, CVE-2026 PR RCE vectors &amp; hidden MCP token burn — auto-fix and sync across 4 IDEs in 1 click." />
+  <meta property="og:title" content="MCPShield Studio 2027 — AI Coding Agent &amp; MCP Security Auditor" />
+  <meta property="og:description" content="Scan your MCP &amp; Claude Code configs locally in 2 seconds. Auto-redact secrets, block destructive shell hooks, estimate hidden MCP token tax &amp; sync across 4 IDEs." />
+  <meta property="og:image" content="https://singguge-cpu.github.io/mcpshield-2027/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-radar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="shield-icon">🛡️</span>
+        <div>
+          <strong>MCPShield Studio <span class="badge">2027</span></strong>
+          <span class="brand-sub" data-i18n="brandSub">Local-First MCP &amp; Claude Code Security Auditor + 4-IDE Sync</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Pro Security Kit ($19.99)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill" data-i18n="heroPill">100% Client-Side · Zero Upload · Secrets Never Leave Your Browser</span>
+        <h1 data-i18n="heroTitle">Audit &amp; Harden Your MCP &amp; Claude Code Configs in 2 Seconds.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Catch plaintext API keys, unpinned <code>npx -y</code> supply-chain traps, root filesystem mounts, <code>enableAllProjectMcpServers</code> PR RCE vectors, and hidden MCP token bloat — then <strong>1-click auto-harden</strong> and sync across Claude Code, Cursor, VS Code &amp; Gemini CLI.</p>
+        <div class="hero-metrics">
+          <div class="metric"><strong>14</strong><span data-i18n="mRules">Security Checks</span></div>
+          <div class="metric"><strong>4 IDEs</strong><span data-i18n="mIdes">Auto-Synced Formats</span></div>
+          <div class="metric"><strong>0 Bytes</strong><span data-i18n="mUpload">Sent to Any Server</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="./cover.jpg" alt="MCPShield Studio 2027 Security Auditor" class="hero-img" />
+      </div>
+    </section>
+
+    <nav class="workbench-tabs" role="tablist">
+      <button type="button" class="wb-tab active" data-wb="auditor" data-i18n="tabAuditor">1. Security Auditor &amp; Auto-Fix</button>
+      <button type="button" class="wb-tab" data-wb="sync" data-i18n="tabSync">2. 4-IDE MCP Converter</button>
+      <button type="button" class="wb-tab" data-wb="settings" data-i18n="tabSettings">3. Hardened .claude/settings.json Builder</button>
+    </nav>
+
+    <!-- WORKBENCH 1: SECURITY AUDITOR -->
+    <section id="wb-auditor" class="wb-panel active">
+      <div class="auditor-grid">
+        <div class="card editor-card">
+          <div class="card-head">
+            <h2 data-i18n="pasteHeading">Paste .mcp.json or .claude/settings.json</h2>
+            <div class="preset-group">
+              <button type="button" class="chip-btn danger" data-preset="vuln_mcp" data-i18n="preVulnMcp">🚨 Vulnerable MCP</button>
+              <button type="button" class="chip-btn warn" data-preset="vuln_claude" data-i18n="preVulnClaude">⚠️ Risky Claude Settings</button>
+              <button type="button" class="chip-btn ok" data-preset="safe_mcp" data-i18n="preSafe">✅ A+ Hardened</button>
+            </div>
+          </div>
+          <textarea id="config-input" class="json-editor" spellcheck="false" aria-label="JSON configuration input"></textarea>
+          <div class="editor-actions">
+            <button type="button" id="btn-audit" class="btn btn-outline btn-sm" data-i18n="btnScan">🔍 Re-Scan Now</button>
+            <button type="button" id="btn-autofix" class="btn btn-primary btn-sm" data-i18n="btnAutofix">🛡️ 1-Click Auto-Fix &amp; Harden</button>
+            <button type="button" id="btn-download-env" class="btn btn-outline btn-sm" data-i18n="btnEnvExample">⬇ .env.mcp.example</button>
+          </div>
+        </div>
+
+        <div class="card report-card">
+          <div class="score-header">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 120 120" class="gauge">
+                <circle cx="60" cy="60" r="50" class="gauge-bg"></circle>
+                <circle cx="60" cy="60" r="50" class="gauge-fill" id="gauge-ring" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span id="grade-letter" class="grade-letter">A+</span>
+                <span id="score-num" class="score-num">100/100</span>
+              </div>
+            </div>
+            <div class="score-summary">
+              <h2 id="audit-verdict">Ready to Scan</h2>
+              <p id="audit-subtitle" class="muted">Select a preset or paste your own config to detect leaks and supply-chain risks locally.</p>
+              <div class="sev-pills">
+                <span class="sev-pill sev-crit" id="cnt-crit">0 Critical</span>
+                <span class="sev-pill sev-high" id="cnt-high">0 High</span>
+                <span class="sev-pill sev-med" id="cnt-med">0 Medium</span>
+                <span class="sev-pill sev-pass" id="cnt-pass">0 Pass</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="token-tax-bar" id="token-tax-bar">
+            <div>
+              <strong data-i18n="taxTitle">Hidden Idle MCP Context Token Tax</strong>
+              <span id="tax-detail" class="muted">0 MCP servers · ~0 idle schema tokens/turn</span>
+            </div>
+            <span class="tax-cost" id="tax-cost">~$0/mo</span>
+          </div>
+
+          <div class="findings-list" id="findings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 2: 4-IDE MCP SYNC CONVERTER -->
+    <section id="wb-sync" class="wb-panel">
+      <div class="card sync-card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="syncTitle">4-IDE Synchronized MCP Config Output</h2>
+            <p class="muted" data-i18n="syncSub">Automatically normalized from your current MCP config (click Auto-Fix in Tab 1 first to strip hardcoded secrets).</p>
+          </div>
+          <div class="sync-actions">
+            <button type="button" id="btn-copy-ide" class="btn btn-outline btn-sm" data-i18n="btnCopy">Copy JSON</button>
+            <button type="button" id="btn-dl-ide" class="btn btn-outline btn-sm" data-i18n="btnDownload">Download</button>
+            <button type="button" id="btn-dl-sync-sh" class="btn btn-primary btn-sm" data-i18n="btnInstallAll">⬇ Download 4-IDE Sync Script</button>
+          </div>
+        </div>
+        <div class="ide-tabs">
+          <button type="button" class="ide-tab active" data-ide="claude">Claude Code (.mcp.json)</button>
+          <button type="button" class="ide-tab" data-ide="cursor">Cursor (.cursor/mcp.json)</button>
+          <button type="button" class="ide-tab" data-ide="vscode">VS Code (.vscode/mcp.json)</button>
+          <button type="button" class="ide-tab" data-ide="gemini">Gemini CLI (.gemini/settings.json)</button>
+        </div>
+        <pre class="code-box"><code id="ide-output"></code></pre>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 3: HARDENED .CLAUDE/SETTINGS.JSON BUILDER -->
+    <section id="wb-settings" class="wb-panel">
+      <div class="settings-grid">
+        <div class="card controls-card">
+          <h2 data-i18n="sbHeading">Least-Privilege Guardrails</h2>
+          <p class="muted" data-i18n="sbSub">Generate a battle-tested <code>.claude/settings.json</code> blocking secret reads, destructive shell commands, and untrusted PR MCP auto-approval.</p>
+          <div class="toggle-stack" id="settings-toggles">
+            <label class="toggle-row"><input type="checkbox" value="deny_secrets" checked /> <span data-i18n="sSecrets">Deny reading <code>.env*</code>, <code>~/.ssh/**</code>, <code>~/.aws/**</code>, <code>*.pem</code></span></label>
+            <label class="toggle-row"><input type="checkbox" value="deny_destructive" checked /> <span data-i18n="sDestruct">Deny destructive Bash (<code>rm -rf</code>, <code>git push --force</code>, <code>sudo</code>, <code>chmod 777</code>)</span></label>
+            <label class="toggle-row"><input type="checkbox" value="deny_exfil" checked /> <span data-i18n="sExfil">Block network exfil &amp; pipe-to-shell (<code>curl</code>, <code>wget</code>, <code>nc</code>)</span></label>
+            <label class="toggle-row"><input type="checkbox" value="block_pr_mcp" checked /> <span data-i18n="sPrMcp">Disable PR <code>.mcp.json</code> auto-approval (<code>enableAllProjectMcpServers: false</code>)</span></label>
+            <label class="toggle-row"><input type="checkbox" value="sandbox" checked /> <span data-i18n="sSandbox">Enable OS Bash Sandbox isolation (<code>sandbox.enabled: true</code>)</span></label>
+            <label class="toggle-row"><input type="checkbox" value="pretool_hook" checked /> <span data-i18n="sHook">Attach <code>PreToolUse</code> Guard Hook (<code>guard-bash-hook.mjs</code>)</span></label>
+          </div>
+          <div class="mt-14">
+            <button type="button" id="btn-copy-settings" class="btn btn-outline btn-full" data-i18n="btnCopySettings">Copy .claude/settings.json</button>
+            <button type="button" id="btn-dl-settings" class="btn btn-primary btn-full mt-8" data-i18n="btnDlSettings">⬇ Download .claude/settings.json</button>
+          </div>
+        </div>
+
+        <div class="card code-card">
+          <div class="card-head">
+            <h2>.claude/settings.json</h2>
+            <span class="sev-pill sev-pass">A+ Hardened</span>
+          </div>
+          <pre class="code-box"><code id="settings-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO SECURITY KIT CTA -->
+    <section class="pro-banner">
+      <div class="pro-copy">
+        <span class="pill pill-gold" data-i18n="proBadge">FLAGSHIP DEVSECOPS KIT · ONE-TIME $19.99 · ZERO SUBSCRIPTION</span>
+        <h2 data-i18n="proTitle">Protect Every Repo &amp; CI Pipeline Automatically with MCPShield Pro</h2>
+        <p class="muted" data-i18n="proDesc">Stop one leaked API key or malicious PR <code>.mcp.json</code> from turning into a $10,000 incident. Get the complete tested security engineering suite:</p>
+        <ul class="pro-features">
+          <li data-i18n="proF1">🛡️ <strong>Real Zero-Dep Security CLI (<code>mcpshield.mjs</code>)</strong> — scans entire repos &amp; home dirs, supports <code>--fix</code> auto-redaction, <code>--sync</code> across 5 IDEs, and <code>--ci</code> exit-1 gate</li>
+          <li data-i18n="proF2">🔒 <strong>Tested Claude Code <code>PreToolUse</code> Guard Hooks</strong> — <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> actively block <code>rm -rf</code>, <code>curl|sh</code>, force-push, and <code>.env</code>/SSH reads before execution (+ automated unit test suite)</li>
+          <li data-i18n="proF3">🚦 <strong>GitHub Actions Supply-Chain PR Gate</strong> — blocks unreviewed <code>.mcp.json</code> &amp; <code>.claude/settings.json</code> backdoors on pull requests</li>
+          <li data-i18n="proF4">📦 <strong>6 Hardened Profiles + Japanese Team Playbook + Air-Gapped Offline Studio HTML</strong> — Solo, SOC2-Ready Strict, Read-Only Reviewer, Backend DB Safe, Frontend Safe, and JP Team Edition</li>
+        </ul>
+      </div>
+      <div class="pro-cta-card">
+        <div class="price-row"><span class="price-strike">$49</span><strong>$19.99</strong><span class="muted">lifetime</span></div>
+        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-i18n="proBtn">Get MCPShield 2027 Pro Kit →</a>
+        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-i18n="proBtn2">Pair with AgentRules 2027 Pro ($12.99)</a>
+        <p class="tiny-note" data-i18n="proGuarantee">Instant ZIP download via Gumroad · Commercial team license · Works 100% offline</p>
+      </div>
+    </section>
+
+    <section class="ecosystem">
+      <h3 data-i18n="ecoTitle">More Zero-Subscription 2027 Developer &amp; Solo-Builder Tools</h3>
+      <div class="eco-grid">
+        <a href="https://agent-rules-2027-977732096673.us-east1.run.app" target="_blank" rel="noopener" class="eco-card">
+          <strong>⚡ AgentRules Studio 2027</strong>
+          <span>Generate synced CLAUDE.md, AGENTS.md, Cursor .mdc &amp; Windsurf rules in 10 seconds.</span>
+        </a>
+        <a href="https://focus-os-2027.cloud.run" target="_blank" rel="noopener" class="eco-card">
+          <strong>🌱 FocusOS 2027</strong>
+          <span>Local-first 12-week habit heatmap, OKR sliders, 12-month savings curve &amp; Pomodoro brown noise.</span>
+        </a>
+        <a href="https://zeiraku-2027.cloud.run" target="_blank" rel="noopener" class="eco-card">
+          <strong>🧾 Zeiraku 2027 (JP Tax)</strong>
+          <span>Japan 2027 Invoice 30% Special Rule simulator &amp; A4 PDF Invoice Maker.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MCPShield Studio 2027 · 100% browser-local audit engine — zero network calls, zero telemetry.</span>
+      <div class="footer-links">
+        <a href="https://github.com/singguge-cpu/mcpshield-2027" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a href="https://bsky.app/profile/wangshirun.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://singguge.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
