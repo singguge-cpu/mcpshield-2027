@@ -115,17 +115,17 @@
       sHook: 'Attach <code>PreToolUse</code> Guard Hook (<code>guard-bash-hook.mjs</code>)',
       btnCopySettings: 'Copy .claude/settings.json',
       btnDlSettings: '⬇ Download .claude/settings.json',
-      proBadge: 'FLAGSHIP DEVSECOPS KIT · ONE-TIME $19.99 · ZERO SUBSCRIPTION',
-      proTitle: 'Protect Every Repo & CI Pipeline Automatically with MCPShield Pro',
-      proDesc: 'Stop one leaked API key or malicious PR <code>.mcp.json</code> from turning into a $10,000 incident. Get the complete tested security engineering suite:',
-      proF1: '🛡️ <strong>Real Zero-Dep Security CLI (<code>mcpshield.mjs</code>)</strong> — scans entire repos &amp; home dirs, supports <code>--fix</code> auto-redaction, <code>--sync</code> across 5 IDEs, and <code>--ci</code> exit-1 gate',
-      proF2: '🔒 <strong>Tested Claude Code <code>PreToolUse</code> Guard Hooks</strong> — <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> actively block <code>rm -rf</code>, <code>curl|sh</code>, force-push, and <code>.env</code>/SSH reads before execution (+ automated unit test suite)',
-      proF3: '🚦 <strong>GitHub Actions Supply-Chain PR Gate</strong> — blocks unreviewed <code>.mcp.json</code> &amp; <code>.claude/settings.json</code> backdoors on pull requests',
-      proF4: '📦 <strong>6 Hardened Profiles + Japanese Team Playbook + Air-Gapped Offline Studio HTML</strong> — Solo, SOC2-Ready Strict, Read-Only Reviewer, Backend DB Safe, Frontend Safe, and JP Team Edition',
-      proBtn: 'Get MCPShield 2027 Pro Kit →',
-      proBtn2: 'Pair with AgentRules 2027 Pro ($12.99)',
-      proGuarantee: 'Instant ZIP download via Gumroad · Commercial team license · Works 100% offline',
-      ecoTitle: 'More Zero-Subscription 2027 Developer & Solo-Builder Tools'
+      proBadge: 'DEVSECOPS TOOLKIT · ONE-TIME $19.99 · ZERO SUBSCRIPTION',
+      proTitle: 'Automate MCP & Claude Code Config Checks Across Repos & CI',
+      proDesc: 'Move from one-off browser checks to repo-wide scanning, local PreToolUse guard hooks, and PR policy gates:',
+      proF1: '🛡️ <strong>Zero-Dep Security CLI (<code>mcpshield.mjs</code>)</strong> — scans entire repos &amp; home dirs, supports <code>--fix</code> redaction, <code>--sync</code> across 5 IDEs, and <code>--ci</code> exit-1 gate',
+      proF2: '🔒 <strong>Unit-Tested Claude Code <code>PreToolUse</code> Guard Hooks</strong> — <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> flag common destructive commands (<code>rm -rf</code>, <code>curl|sh</code>, force-push) and <code>.env</code>/SSH reads before execution (5/5 local tests included)',
+      proF3: '🚦 <strong>GitHub Actions Config Review Gate</strong> — flags unreviewed <code>.mcp.json</code> &amp; <code>.claude/settings.json</code> changes on pull requests',
+      proF4: '📦 <strong>6 Hardened Profiles + Japanese Team Playbook + Offline Studio HTML</strong> — Solo, Strict Team, Read-Only Reviewer, Backend DB Safe, Frontend Safe, and JP Team Edition',
+      proBtn: 'Get MCPShield 2027 Pro Kit ($19.99) →',
+      proBtn2: 'Pair with AgentRules 2027 Pro ($6.99 Launch)',
+      proGuarantee: 'Instant ZIP download via Gumroad · Commercial team license · Complements OS sandboxing &amp; IAM',
+      ecoTitle: 'Complete 2027 AI Developer Toolkit'
     },
     ja: {
       brandSub: '完全ローカル MCP＆Claude Code セキュリティ監査＋4-IDE同期スタジオ',
@@ -461,8 +461,8 @@
         add(
           'SHIELD-007',
           'CRITICAL',
-          'PR Supply-Chain RCE Vector: enableAllProjectMcpServers is true',
-          'Automatically runs any untrusted .mcp.json checked into a cloned repo or PR branch (CVE-2026 vector).',
+          'Untrusted PR MCP Auto-Approval: enableAllProjectMcpServers is true',
+          'Automatically enables any .mcp.json committed inside a cloned repository or PR branch without interactive confirmation.',
           'Set "enableAllProjectMcpServers": false immediately.',
           30
         );
@@ -880,7 +880,29 @@ echo "✅ Synced hardened MCP configs for Claude Code, Cursor, VS Code, and Gemi
   else if (navigator.language?.startsWith('ja')) applyLang('ja');
   else if (navigator.language?.startsWith('zh')) applyLang('zh');
 
+  // Cookieless anonymous visit/feature counter (configs and secrets never leave your browser)
+  const TELEMETRY_URL = 'https://agent-rules-2027-977732096673.us-east1.run.app/t';
+  const SRC_TAG = (new URLSearchParams(window.location.search).get('utm_source') || new URLSearchParams(window.location.search).get('src') || 'direct').slice(0, 32);
+  let coreActionTracked = false;
+  function trackEvent(ev, detail = '') {
+    try {
+      const q = new URLSearchParams({ app: 'mcpshield', ev, src: SRC_TAG, d: detail.slice(0, 32) });
+      fetch(`${TELEMETRY_URL}?${q.toString()}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
+    } catch {}
+  }
+
+  ['btn-autofix', 'btn-dl-sync-sh', 'btn-dl-settings', 'btn-copy-ide', 'btn-copy-settings'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', id); }
+    });
+  });
+  document.querySelectorAll('a[data-cta]').forEach((a) => {
+    a.addEventListener('click', () => trackEvent('cta_click', a.dataset.cta || 'gumroad'));
+  });
+
   els.input.value = PRESETS.vuln_mcp;
   renderAudit();
   renderSettingsBuilder();
+  trackEvent('page_view');
 })();

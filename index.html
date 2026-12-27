@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCPShield Studio 2027 — AI Agent &amp; MCP Security Auditor, Hardened .claude/settings.json Builder &amp; 4-IDE Sync</title>
-  <meta name="description" content="100% browser-local security scanner for .mcp.json, .cursor/mcp.json, .vscode/mcp.json &amp; .claude/settings.json. Catch plaintext secrets, unpinned npx supply-chain traps, CVE-2026 PR RCE vectors &amp; hidden MCP token burn — auto-fix and sync across 4 IDEs in 1 click." />
+  <meta name="description" content="Browser-local static security scanner for .mcp.json, .cursor/mcp.json, .vscode/mcp.json &amp; .claude/settings.json. Catch plaintext secrets, unpinned npx packages, untrusted PR auto-approval &amp; idle MCP schema bloat — auto-fix and sync across 4 IDEs." />
   <meta property="og:title" content="MCPShield Studio 2027 — AI Coding Agent &amp; MCP Security Auditor" />
-  <meta property="og:description" content="Scan your MCP &amp; Claude Code configs locally in 2 seconds. Auto-redact secrets, block destructive shell hooks, estimate hidden MCP token tax &amp; sync across 4 IDEs." />
+  <meta property="og:description" content="Scan your MCP &amp; Claude Code configs locally in 2 seconds. Auto-redact secrets, tighten shell permissions, estimate idle MCP token tax &amp; sync across 4 IDEs." />
   <meta property="og:image" content="https://singguge-cpu.github.io/mcpshield-2027/cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="./styles.css" />
@@ -30,7 +30,7 @@
           <button type="button" class="lang-btn" data-lang="zh">中文</button>
         </div>
         <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
-        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Pro Security Kit ($19.99)</a>
+        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro?utm_source=mcpshield_app&utm_medium=nav" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-cta="mcpshield_pro" data-i18n="navPro">Get Pro Security Kit ($19.99)</a>
       </div>
     </div>
   </header>
@@ -38,13 +38,13 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill" data-i18n="heroPill">100% Client-Side · Zero Upload · Secrets Never Leave Your Browser</span>
+        <span class="pill" data-i18n="heroPill">100% Client-Side Config Parsing · Zero Config Upload · Secrets Stay Local</span>
         <h1 data-i18n="heroTitle">Audit &amp; Harden Your MCP &amp; Claude Code Configs in 2 Seconds.</h1>
-        <p class="hero-desc" data-i18n="heroDesc">Catch plaintext API keys, unpinned <code>npx -y</code> supply-chain traps, root filesystem mounts, <code>enableAllProjectMcpServers</code> PR RCE vectors, and hidden MCP token bloat — then <strong>1-click auto-harden</strong> and sync across Claude Code, Cursor, VS Code &amp; Gemini CLI.</p>
+        <p class="hero-desc" data-i18n="heroDesc">Catch plaintext API keys, unpinned <code>npx -y</code> packages, root filesystem mounts, untrusted <code>enableAllProjectMcpServers</code> auto-approval, and hidden idle MCP schema token overhead — then <strong>1-click auto-harden</strong> and sync across Claude Code, Cursor, VS Code &amp; Gemini CLI.</p>
         <div class="hero-metrics">
-          <div class="metric"><strong>14</strong><span data-i18n="mRules">Security Checks</span></div>
-          <div class="metric"><strong>4 IDEs</strong><span data-i18n="mIdes">Auto-Synced Formats</span></div>
-          <div class="metric"><strong>0 Bytes</strong><span data-i18n="mUpload">Sent to Any Server</span></div>
+          <div class="metric"><strong>14</strong><span data-i18n="mRules">Static Checks</span></div>
+          <div class="metric"><strong>4 IDEs</strong><span data-i18n="mIdes">Synced Formats</span></div>
+          <div class="metric"><strong>0 Bytes</strong><span data-i18n="mUpload">Config Uploaded</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -92,7 +92,7 @@
             </div>
             <div class="score-summary">
               <h2 id="audit-verdict">Ready to Scan</h2>
-              <p id="audit-subtitle" class="muted">Select a preset or paste your own config to detect leaks and supply-chain risks locally.</p>
+              <p id="audit-subtitle" class="muted">Select a preset or paste your own config to detect leaks and risky flags locally.</p>
               <div class="sev-pills">
                 <span class="sev-pill sev-crit" id="cnt-crit">0 Critical</span>
                 <span class="sev-pill sev-high" id="cnt-high">0 High</span>
@@ -104,7 +104,7 @@
 
           <div class="token-tax-bar" id="token-tax-bar">
             <div>
-              <strong data-i18n="taxTitle">Hidden Idle MCP Context Token Tax</strong>
+              <strong data-i18n="taxTitle">Estimated Idle MCP Context Token Tax</strong>
               <span id="tax-detail" class="muted">0 MCP servers · ~0 idle schema tokens/turn</span>
             </div>
             <span class="tax-cost" id="tax-cost">~$0/mo</span>
@@ -144,11 +144,11 @@
       <div class="settings-grid">
         <div class="card controls-card">
           <h2 data-i18n="sbHeading">Least-Privilege Guardrails</h2>
-          <p class="muted" data-i18n="sbSub">Generate a battle-tested <code>.claude/settings.json</code> blocking secret reads, destructive shell commands, and untrusted PR MCP auto-approval.</p>
+          <p class="muted" data-i18n="sbSub">Generate a practical <code>.claude/settings.json</code> denying secret file reads, risky shell commands, and untrusted PR MCP auto-approval.</p>
           <div class="toggle-stack" id="settings-toggles">
             <label class="toggle-row"><input type="checkbox" value="deny_secrets" checked /> <span data-i18n="sSecrets">Deny reading <code>.env*</code>, <code>~/.ssh/**</code>, <code>~/.aws/**</code>, <code>*.pem</code></span></label>
             <label class="toggle-row"><input type="checkbox" value="deny_destructive" checked /> <span data-i18n="sDestruct">Deny destructive Bash (<code>rm -rf</code>, <code>git push --force</code>, <code>sudo</code>, <code>chmod 777</code>)</span></label>
-            <label class="toggle-row"><input type="checkbox" value="deny_exfil" checked /> <span data-i18n="sExfil">Block network exfil &amp; pipe-to-shell (<code>curl</code>, <code>wget</code>, <code>nc</code>)</span></label>
+            <label class="toggle-row"><input type="checkbox" value="deny_exfil" checked /> <span data-i18n="sExfil">Block common exfil / pipe-to-shell (<code>curl</code>, <code>wget</code>, <code>nc</code>)</span></label>
             <label class="toggle-row"><input type="checkbox" value="block_pr_mcp" checked /> <span data-i18n="sPrMcp">Disable PR <code>.mcp.json</code> auto-approval (<code>enableAllProjectMcpServers: false</code>)</span></label>
             <label class="toggle-row"><input type="checkbox" value="sandbox" checked /> <span data-i18n="sSandbox">Enable OS Bash Sandbox isolation (<code>sandbox.enabled: true</code>)</span></label>
             <label class="toggle-row"><input type="checkbox" value="pretool_hook" checked /> <span data-i18n="sHook">Attach <code>PreToolUse</code> Guard Hook (<code>guard-bash-hook.mjs</code>)</span></label>
@@ -162,49 +162,73 @@
         <div class="card code-card">
           <div class="card-head">
             <h2>.claude/settings.json</h2>
-            <span class="sev-pill sev-pass">A+ Hardened</span>
+            <span class="sev-pill sev-pass">Hardened Config</span>
           </div>
           <pre class="code-box"><code id="settings-output"></code></pre>
         </div>
       </div>
     </section>
 
+    <!-- FREE VS PRO WORKFLOW COMPARISON -->
+    <section class="card" style="margin-top:24px;padding:22px;">
+      <h2 style="margin:0 0 10px 0;">Free Web Studio vs. MCPShield Pro — Exact Workflow Difference</h2>
+      <p class="muted" style="margin:0 0 14px 0;">Use the Free Studio to audit &amp; fix a single pasted JSON file in your browser. Upgrade to Pro when you want automated repo-wide CLI checks, local PreToolUse command hooks, and CI PR gates.</p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.25);text-align:left;">
+              <th style="padding:10px 8px;">Workflow Step</th>
+              <th style="padding:10px 8px;">Free Web Studio (This Page)</th>
+              <th style="padding:10px 8px;">MCPShield 2027 Pro ($19.99 One-Time)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Audit Scope</strong></td><td style="padding:9px 8px;">Manual paste of 1 JSON file at a time</td><td style="padding:9px 8px;"><code>node mcpshield.mjs --fix</code> scans entire repos &amp; home config files automatically</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Runtime Command Guard</strong></td><td style="padding:9px 8px;">Static <code>settings.json</code> deny rules only</td><td style="padding:9px 8px;">Includes tested <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> (<code>node --test</code> 5/5 pass)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>PR / CI Enforcement</strong></td><td style="padding:9px 8px;">Not included (manual check)</td><td style="padding:9px 8px;"><code>--ci</code> exit-1 flag + ready-to-drop GitHub Actions PR review workflow</td></tr>
+            <tr><td style="padding:9px 8px;"><strong>Team Profiles &amp; Offline</strong></td><td style="padding:9px 8px;">1 custom config generated live</td><td style="padding:9px 8px;">6 hardened profiles (Solo, Strict Team, Read-Only, Backend, Frontend, JP Team) + offline HTML</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny-note" style="margin-top:12px;"><strong>Honest Security Scope:</strong> Static config checks &amp; regex/path hooks catch common accidental leaks and dangerous shell patterns, and should complement — never replace — OS containers, least-privilege IAM, and human PR review.</p>
+    </section>
+
     <!-- PRO SECURITY KIT CTA -->
     <section class="pro-banner">
       <div class="pro-copy">
-        <span class="pill pill-gold" data-i18n="proBadge">FLAGSHIP DEVSECOPS KIT · ONE-TIME $19.99 · ZERO SUBSCRIPTION</span>
-        <h2 data-i18n="proTitle">Protect Every Repo &amp; CI Pipeline Automatically with MCPShield Pro</h2>
-        <p class="muted" data-i18n="proDesc">Stop one leaked API key or malicious PR <code>.mcp.json</code> from turning into a $10,000 incident. Get the complete tested security engineering suite:</p>
+        <span class="pill pill-gold" data-i18n="proBadge">DEVSECOPS TOOLKIT · ONE-TIME $19.99 · ZERO SUBSCRIPTION</span>
+        <h2 data-i18n="proTitle">Automate MCP &amp; Claude Code Config Checks Across Repos &amp; CI</h2>
+        <p class="muted" data-i18n="proDesc">Move from one-off browser checks to repo-wide scanning, local PreToolUse guard hooks, and PR policy gates:</p>
         <ul class="pro-features">
-          <li data-i18n="proF1">🛡️ <strong>Real Zero-Dep Security CLI (<code>mcpshield.mjs</code>)</strong> — scans entire repos &amp; home dirs, supports <code>--fix</code> auto-redaction, <code>--sync</code> across 5 IDEs, and <code>--ci</code> exit-1 gate</li>
-          <li data-i18n="proF2">🔒 <strong>Tested Claude Code <code>PreToolUse</code> Guard Hooks</strong> — <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> actively block <code>rm -rf</code>, <code>curl|sh</code>, force-push, and <code>.env</code>/SSH reads before execution (+ automated unit test suite)</li>
-          <li data-i18n="proF3">🚦 <strong>GitHub Actions Supply-Chain PR Gate</strong> — blocks unreviewed <code>.mcp.json</code> &amp; <code>.claude/settings.json</code> backdoors on pull requests</li>
-          <li data-i18n="proF4">📦 <strong>6 Hardened Profiles + Japanese Team Playbook + Air-Gapped Offline Studio HTML</strong> — Solo, SOC2-Ready Strict, Read-Only Reviewer, Backend DB Safe, Frontend Safe, and JP Team Edition</li>
+          <li data-i18n="proF1">🛡️ <strong>Zero-Dep Security CLI (<code>mcpshield.mjs</code>)</strong> — scans entire repos &amp; home dirs, supports <code>--fix</code> redaction, <code>--sync</code> across 5 IDEs, and <code>--ci</code> exit-1 gate</li>
+          <li data-i18n="proF2">🔒 <strong>Unit-Tested Claude Code <code>PreToolUse</code> Guard Hooks</strong> — <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> flag common destructive commands (<code>rm -rf</code>, <code>curl|sh</code>, force-push) and <code>.env</code>/SSH reads before execution (5/5 local tests included)</li>
+          <li data-i18n="proF3">🚦 <strong>GitHub Actions Config Review Gate</strong> — flags unreviewed <code>.mcp.json</code> &amp; <code>.claude/settings.json</code> changes on pull requests</li>
+          <li data-i18n="proF4">📦 <strong>6 Hardened Profiles + Japanese Team Playbook + Offline Studio HTML</strong> — Solo, Strict Team, Read-Only Reviewer, Backend DB Safe, Frontend Safe, and JP Team Edition</li>
         </ul>
       </div>
       <div class="pro-cta-card">
-        <div class="price-row"><span class="price-strike">$49</span><strong>$19.99</strong><span class="muted">lifetime</span></div>
-        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-i18n="proBtn">Get MCPShield 2027 Pro Kit →</a>
-        <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8">💎 Or Save $23: 3-in-1 Suite ($39.99)</a>
-        <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8">🎁 Free Claude &amp; MCP Cheat-Sheet ($0+)</a>
-        <p class="tiny-note" data-i18n="proGuarantee">Instant ZIP download via Gumroad · Commercial team license · Works 100% offline</p>
+        <div class="price-row"><strong>$19.99</strong><span class="muted">one-time</span></div>
+        <a href="https://singguge.gumroad.com/l/mcpshield-2027-pro?utm_source=mcpshield_app&utm_medium=cta" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-cta="mcpshield_pro" data-i18n="proBtn">Get MCPShield 2027 Pro Kit ($19.99) →</a>
+        <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=mcpshield_app&utm_medium=bundle" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="suite_3in1">💎 All 3 Pro Kits: Complete Suite ($39.99)</a>
+        <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=mcpshield_app&utm_medium=free" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="dev_quickstart">🎁 Free Dev Starter Kit ($0+)</a>
+        <p class="tiny-note" data-i18n="proGuarantee">Instant ZIP download via Gumroad · Commercial team license · Complements OS sandboxing &amp; IAM</p>
       </div>
     </section>
 
     <section class="ecosystem">
-      <h3 data-i18n="ecoTitle">More Zero-Subscription 2027 Developer &amp; Solo-Builder Tools</h3>
+      <h3 data-i18n="ecoTitle">Complete 2027 AI Developer Toolkit</h3>
       <div class="eco-grid">
-        <a href="https://agent-rules-2027-977732096673.us-east1.run.app" target="_blank" rel="noopener" class="eco-card">
-          <strong>⚡ AgentRules Studio 2027</strong>
-          <span>Generate synced CLAUDE.md, AGENTS.md, Cursor .mdc &amp; Windsurf rules in 10 seconds.</span>
+        <a href="https://agent-rules-2027-977732096673.us-east1.run.app/?utm_source=mcpshield_app" target="_blank" rel="noopener" class="eco-card">
+          <strong>🧩 AgentRules Studio 2027 (P0)</strong>
+          <span>Generate synced CLAUDE.md, AGENTS.md, Cursor .mdc &amp; Windsurf rules + Pro CLI ($6.99 launch).</span>
         </a>
-        <a href="https://focus-os-2027.cloud.run" target="_blank" rel="noopener" class="eco-card">
-          <strong>🌱 FocusOS 2027</strong>
-          <span>Local-first 12-week habit heatmap, OKR sliders, 12-month savings curve &amp; Pomodoro brown noise.</span>
+        <a href="https://singguge-cpu.github.io/tokenguard-2027/?utm_source=mcpshield_app" target="_blank" rel="noopener" class="eco-card">
+          <strong>⚡ TokenGuard Studio 2027 (P1)</strong>
+          <span>Verified Dec 2026 model cost simulator, JSONL forensics &amp; local HTTP 429 proxy ($14.99 launch).</span>
         </a>
-        <a href="https://zeiraku-2027.cloud.run" target="_blank" rel="noopener" class="eco-card">
-          <strong>🧾 Zeiraku 2027 (JP Tax)</strong>
-          <span>Japan 2027 Invoice 30% Special Rule simulator &amp; A4 PDF Invoice Maker.</span>
+        <a href="https://singguge.gumroad.com/?utm_source=mcpshield_app" target="_blank" rel="noopener" class="eco-card">
+          <strong>🛍️ Developer Storefront</strong>
+          <span>Browse all 5 AI developer toolkits (Free Starter Kit + Pro CLIs + 3-in-1 Suite).</span>
         </a>
       </div>
     </section>
@@ -212,7 +236,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>MCPShield Studio 2027 · 100% browser-local audit engine — zero network calls, zero telemetry.</span>
+      <span>MCPShield Studio 2027 · Configs &amp; keys stay 100% in your browser (never uploaded). Anonymous visit/action counts only.</span>
       <div class="footer-links">
         <a href="https://github.com/singguge-cpu/mcpshield-2027" target="_blank" rel="noopener">GitHub (MIT)</a>
         <a href="https://bsky.app/profile/wangshirun.bsky.social" target="_blank" rel="noopener">Bluesky</a>
