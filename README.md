@@ -32,6 +32,17 @@
 | **CI / PR Enforcement** | Not included | `--ci` exit-1 gate + ready-to-drop GitHub Actions PR config-review workflow |
 | **Team Profiles & Offline** | 1 generated config | 6 hardened profiles (Solo, Strict Team, Read-Only, Backend, Frontend, JP Team) + offline HTML |
 
+---
+
+## Honest Comparison: Free Alternatives vs. MCPShield Pro
+
+| Approach | Best For | Key Trade-off |
+| :--- | :--- | :--- |
+| **Manual `.mcp.json` / `.claude/settings.json` Review** | Single-dev repos with 1–2 MCP servers | Easy to miss `enableAllProjectMcpServers: true`, unpinned `npx -y`, or IDE schema drift across PRs |
+| **`gitleaks` / `trufflehog` (Free OSS)** | Catching committed secrets across entire Git history | Generic secret scanners — do not inspect MCP-specific risks (`SHIELD-007`, root mounts, 4-IDE config sync, or `PreToolUse` hooks) |
+| **MCPShield Free Studio (This Repo, MIT)** | One-off browser check, secret redaction & 4-IDE conversion | Manual paste of 1 file; no repo-wide CLI, runtime `PreToolUse` hooks, or CI gate |
+| **MCPShield Pro (`$19.99` One-Time)** | Repo-wide `--fix`/`--sync`/`--ci` checks + inspectable, unit-tested `PreToolUse` hooks (`guard-bash-hook.mjs`, `guard-secrets-hook.mjs`) | Pattern-based local guardrails — complements (never replaces) OS sandboxing, IAM, and human PR review |
+
 ## Companion Developer Tools (MAW Developer Tools)
 - 🧩 **AgentRules Studio** (Safe multi-IDE rules sync CLI — `$6.99` launch): https://agent-rules-2027-977732096673.us-east1.run.app
 - ⚡ **TokenGuard Studio** (Local AI coding log inspector & HTTP 429 budget cap — `$14.99` launch): https://singguge-cpu.github.io/tokenguard-2027/
