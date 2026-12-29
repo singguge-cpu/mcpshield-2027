@@ -8,6 +8,9 @@
 
 ---
 
+## Reproducible Local CLI & `PreToolUse` Hook Test Log
+Verbatim Node.js 22 execution output (`--ci` exit 1 → non-destructive `--fix` → `*.hardened.json` + `.env.mcp.example` → `node --test` 5/5 hook tests pass): **[docs/REPRO_AUDIT_DEMO.md](./docs/REPRO_AUDIT_DEMO.md)**.
+
 ## Detection Rules & Exact Scope (Zero Config Upload)
 1. **Plaintext API Keys & DB Passwords** — Detects `sk-`, `ghp_`, `github_pat_`, `AIza`, `AKIA`, `xoxb-`, and inline database credentials in `.mcp.json` and replaces them with `${ENV_VAR}` placeholders + `.env.mcp.example`.
 2. **Unpinned `npx -y` Packages** — Flags unpinned MCP package installs so you can pin exact versions.
