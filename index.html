@@ -46,13 +46,18 @@
           <div class="metric"><strong>4 IDEs</strong><span data-i18n="mIdes">Synced Formats</span></div>
           <div class="metric"><strong>0 Bytes</strong><span data-i18n="mUpload">Config Uploaded</span></div>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <a href="#wb-nav" class="btn btn-primary btn-sm" data-i18n="heroTry">Run 2-Second Audit ↓</a>
+          <a href="#free-vs-pro" class="btn btn-outline btn-sm" data-i18n="heroDiff">Free vs. Pro CLI</a>
+          <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=mcpshield_app&utm_medium=hero_free" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-cta="dev_quickstart" data-i18n="heroFreeKit">🎁 Free Starter Kit ($0+)</a>
+        </div>
       </div>
       <div class="hero-visual">
         <img src="./cover.jpg" alt="MCPShield Studio 2027 Security Auditor" class="hero-img" />
       </div>
     </section>
 
-    <nav class="workbench-tabs" role="tablist">
+    <nav id="wb-nav" class="workbench-tabs" role="tablist">
       <button type="button" class="wb-tab active" data-wb="auditor" data-i18n="tabAuditor">1. Security Auditor &amp; Auto-Fix</button>
       <button type="button" class="wb-tab" data-wb="sync" data-i18n="tabSync">2. 4-IDE MCP Converter</button>
       <button type="button" class="wb-tab" data-wb="settings" data-i18n="tabSettings">3. Hardened .claude/settings.json Builder</button>
@@ -170,27 +175,27 @@
     </section>
 
     <!-- FREE VS PRO WORKFLOW COMPARISON -->
-    <section class="card" style="margin-top:24px;padding:22px;">
-      <h2 style="margin:0 0 10px 0;">Free Web Studio vs. MCPShield Pro — Exact Workflow Difference</h2>
-      <p class="muted" style="margin:0 0 14px 0;">Use the Free Studio to audit &amp; fix a single pasted JSON file in your browser. Upgrade to Pro when you want automated repo-wide CLI checks, local PreToolUse command hooks, and CI PR gates.</p>
+    <section id="free-vs-pro" class="card" style="margin-top:24px;padding:22px;">
+      <h2 style="margin:0 0 10px 0;" data-i18n="cmpTitle">Free Web Studio vs. MCPShield Pro — Exact Workflow Difference</h2>
+      <p class="muted" style="margin:0 0 14px 0;" data-i18n="cmpSub">Use the Free Studio to audit &amp; fix a single pasted JSON file in your browser. Upgrade to Pro when you want automated repo-wide CLI checks, local PreToolUse command hooks, and CI PR gates.</p>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
           <thead>
             <tr style="border-bottom:1px solid rgba(148,163,184,0.25);text-align:left;">
-              <th style="padding:10px 8px;">Workflow Step</th>
-              <th style="padding:10px 8px;">Free Web Studio (This Page)</th>
-              <th style="padding:10px 8px;">MCPShield 2027 Pro ($19.99 One-Time)</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColStep">Workflow Step</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColFree">Free Web Studio (This Page)</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColPro">MCPShield 2027 Pro ($19.99 One-Time)</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Audit Scope</strong></td><td style="padding:9px 8px;">Manual paste of 1 JSON file at a time</td><td style="padding:9px 8px;"><code>node mcpshield.mjs --fix</code> scans entire repos &amp; home config files automatically</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Runtime Command Guard</strong></td><td style="padding:9px 8px;">Static <code>settings.json</code> deny rules only</td><td style="padding:9px 8px;">Includes tested <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> (<code>node --test</code> 5/5 pass)</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>PR / CI Enforcement</strong></td><td style="padding:9px 8px;">Not included (manual check)</td><td style="padding:9px 8px;"><code>--ci</code> exit-1 flag + ready-to-drop GitHub Actions PR review workflow</td></tr>
-            <tr><td style="padding:9px 8px;"><strong>Team Profiles &amp; Offline</strong></td><td style="padding:9px 8px;">1 custom config generated live</td><td style="padding:9px 8px;">6 hardened profiles (Solo, Strict Team, Read-Only, Backend, Frontend, JP Team) + offline HTML</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR1k">Audit Scope</strong></td><td style="padding:9px 8px;" data-i18n="cmpR1f">Manual paste of 1 JSON file at a time</td><td style="padding:9px 8px;" data-i18n="cmpR1p"><code>node mcpshield.mjs --fix</code> scans &amp; hardens repo config files non-destructively (<code>*.hardened.json</code>)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR2k">Runtime Command Guard</strong></td><td style="padding:9px 8px;" data-i18n="cmpR2f">Static <code>settings.json</code> deny rules only</td><td style="padding:9px 8px;" data-i18n="cmpR2p">Includes tested <code>guard-bash-hook.mjs</code> &amp; <code>guard-secrets-hook.mjs</code> (<code>node --test</code> 5/5 pass)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR3k">PR / CI Enforcement</strong></td><td style="padding:9px 8px;" data-i18n="cmpR3f">Not included (manual check)</td><td style="padding:9px 8px;" data-i18n="cmpR3p"><code>--ci</code> exit-1 flag + ready-to-drop GitHub Actions PR review workflow</td></tr>
+            <tr><td style="padding:9px 8px;"><strong data-i18n="cmpR4k">Team Profiles &amp; Offline</strong></td><td style="padding:9px 8px;" data-i18n="cmpR4f">1 custom config generated live</td><td style="padding:9px 8px;" data-i18n="cmpR4p">6 hardened profiles (Solo, Strict Team, Read-Only, Backend, Frontend, JP Team) + offline HTML</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tiny-note" style="margin-top:12px;"><strong>Honest Security Scope:</strong> Static config checks &amp; regex/path hooks catch common accidental leaks and dangerous shell patterns, and should complement — never replace — OS containers, least-privilege IAM, and human PR review.</p>
+      <p class="tiny-note" style="margin-top:12px;" data-i18n="cmpScope"><strong>Honest Security Scope:</strong> Static config checks &amp; regex/path hooks catch common accidental leaks and dangerous shell patterns, and should complement — never replace — OS containers, least-privilege IAM, and human PR review.</p>
     </section>
 
     <!-- PRO SECURITY KIT CTA -->
