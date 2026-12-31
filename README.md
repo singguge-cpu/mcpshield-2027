@@ -6,6 +6,10 @@
 - **Free AI Coding Starter Kit (`$0+`)**: https://singguge.gumroad.com/l/claude-mcp-quickstart-2027
 - **MCPShield Pro (`$19.99` one-time)**: https://singguge.gumroad.com/l/mcpshield-2027-pro
 
+> 🇯🇵 **日本語ユーザーの方へ**
+> - **無料 Web 版（日本語 UI 対応・完全ローカル診断）**：https://singguge-cpu.github.io/mcpshield-2027/?lang=ja （`.mcp.json` / `.claude/settings.json` を貼り付けて平文 API キー・未固定 `npx`・`enableAllProjectMcpServers` を即診断＆マスク）
+> - **MCPShield Pro（`$19.99` 買い切り）**：全リポジトリ一括スキャン＆非破壊修正 `node mcpshield.mjs --fix`・単体テスト済 `PreToolUse` フック（`5/5` pass）・CI ゲート `--ci`・日本語チーム向けプロファイル同梱（[実機ログ](./docs/REPRO_AUDIT_DEMO.md)）：https://singguge.gumroad.com/l/mcpshield-2027-pro
+
 ---
 
 ## Reproducible Local CLI & `PreToolUse` Hook Test Log
@@ -15,7 +19,7 @@ Verbatim Node.js 22 execution output (`--ci` exit 1 → non-destructive `--fix` 
 1. **Plaintext API Keys & DB Passwords** — Detects `sk-`, `ghp_`, `github_pat_`, `AIza`, `AKIA`, `xoxb-`, and inline database credentials in `.mcp.json` and replaces them with `${ENV_VAR}` placeholders + `.env.mcp.example`.
 2. **Unpinned `npx -y` Packages** — Flags unpinned MCP package installs so you can pin exact versions.
 3. **Filesystem Scope & Unencrypted Transport** — Flags root `/` or home `~` mounts and plain `http://` remote MCP endpoints.
-4. **Untrusted PR `.mcp.json` Auto-Approval (`SHIELD-007`)** — Flags `enableAllProjectMcpServers: true` and wildcard `Bash(*)` permissions in `.claude/settings.json`.
+4. **Untrusted PR `.mcp.json` Auto-Approval (`SHIELD-007`)** — Flags `enableAllProjectMcpServers: true` and wildcard `Bash(*)` permissions in `.claude/settings.json` (complementing soft `CLAUDE.md` rules with deterministic settings/hooks).
 5. **Idle MCP Schema Token Overhead** — Estimates idle per-turn prompt bloat when many MCP servers load simultaneously.
 
 ### Trust, False Positives & Instant Uninstall
